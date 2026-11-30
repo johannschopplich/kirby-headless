@@ -6,14 +6,15 @@
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier \"scripts/**\" --write",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "release": "bumpp --all --execute \"node scripts/pre-release.mjs\""
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "bumpp": "^12.3.0",
     "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
+    "oxfmt": "^0.80.0",
     "tinyexec": "^1.4.0"
   }
 }

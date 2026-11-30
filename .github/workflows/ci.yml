@@ -50,4 +50,4 @@ jobs:
           runtime: node@24
           cache: true
       - run: pnpm run lint
-      - run: pnpm exec prettier --check "scripts/**"
+      - run: pnpm run format:check
