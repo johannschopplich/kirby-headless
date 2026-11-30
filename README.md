@@ -17,13 +17,13 @@ Kirby Headless is a plugin for [Kirby CMS](https://getkirby.com): JSON pages and
 
 ## When to Use
 
-| I want to…                                              | Use                                             |
-| ------------------------------------------------------- | ----------------------------------------------- |
-| Query content from a frontend over HTTP                 | KQL endpoint at `/api/kql`                      |
-| Lock the API behind a token instead of basic auth       | `kql.auth => 'bearer'` + `headless.token`       |
-| Resolve UUIDs in blocks and layouts to real objects     | `$field->toResolvedBlocks()`                    |
-| Return JSON straight from a template                    | JSON templates / `__template__` endpoint        |
-| Compose custom, authenticated API routes                | `Api::createHandler()` + middlewares            |
+| I want to…                                          | Use                                       |
+| --------------------------------------------------- | ----------------------------------------- |
+| Query content from a frontend over HTTP             | KQL endpoint at `/api/kql`                |
+| Lock the API behind a token instead of basic auth   | `kql.auth => 'bearer'` + `headless.token` |
+| Resolve UUIDs in blocks and layouts to real objects | `$field->toResolvedBlocks()`              |
+| Return JSON straight from a template                | JSON templates / `__template__` endpoint  |
+| Compose custom, authenticated API routes            | `Api::createHandler()` + middlewares      |
 
 ## Requirements
 
