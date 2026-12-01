@@ -29,7 +29,6 @@
 /composer.lock export-ignore
 /GLOSSARY.md export-ignore
 /docs/ export-ignore
-/mprocs.yaml export-ignore
 /playground/ export-ignore
 /tools/ export-ignore
 
