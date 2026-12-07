@@ -50,6 +50,14 @@ final class SitemapTest extends TestCase
     }
 
     #[Test]
+    public function maps_de_to_de_ch_with_the_hreflang_option(): void
+    {
+        $links = $this->sitemap(options: ['headless.sitemap.hreflang' => ['de' => 'de-ch']])['/about']['links'];
+
+        $this->assertSame(['en', 'de-ch', 'x-default'], array_column($links, 'lang'));
+    }
+
+    #[Test]
     public function keeps_a_page_without_content_in_every_language(): void
     {
         $links = $this->sitemap([['slug' => 'virtual']])['/virtual']['links'];
@@ -110,11 +118,13 @@ final class SitemapTest extends TestCase
 
     /**
      * @param array<int, array<string, mixed>> $children
+     * @param array<string, mixed> $options
      * @return array<string, array<string, mixed>>
      */
-    private function sitemap(array $children = []): array
+    private function sitemap(array $children = [], array $options = []): array
     {
         $kirby = new App([
+            'options' => $options,
             // Without an index URL the default language's paths collapse to an empty string.
             'urls' => [
                 'index' => 'https://example.com'

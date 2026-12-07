@@ -120,6 +120,7 @@ return [
                                 $isIndexable = $kirby->option('headless.sitemap.isIndexable');
                                 $excludeTemplates = $kirby->option('headless.sitemap.exclude.templates', []);
                                 $excludePages = $kirby->option('headless.sitemap.exclude.pages', []);
+                                $hreflangs = $kirby->option('headless.sitemap.hreflang', []);
                                 $languageCode = $kirby->languageCode();
                                 $defaultLanguageCode = $kirby->defaultLanguage()?->code();
 
@@ -165,8 +166,7 @@ return [
 
                                     if ($kirby->multilang()) {
                                         $url['links'] = $sitemapLanguages->map(fn ($language) => [
-                                            // A region belongs in the language code only where the content targets one country.
-                                            'lang' => $language->code(),
+                                            'lang' => $hreflangs[$language->code()] ?? $language->code(),
                                             'url' => $withoutBase($page->url($language->code()))
                                         ])->values();
 
