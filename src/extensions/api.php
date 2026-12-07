@@ -10,7 +10,6 @@ use Kirby\Exception\Exception;
 use Kirby\Exception\InvalidArgumentException;
 use Kirby\Exception\NotFoundException;
 use Kirby\Http\Url;
-use Kirby\Toolkit\Str;
 
 return [
     'routes' => function (App $kirby) {
@@ -166,12 +165,8 @@ return [
 
                                     if ($kirby->multilang()) {
                                         $url['links'] = $sitemapLanguages->map(fn ($language) => [
-                                            // Support ISO 3166-1 Alpha 2 and ISO 639-1.
-                                            'lang' => Str::slug(preg_replace(
-                                                '/[.@].*$/',
-                                                '',
-                                                $language->locale(LC_ALL) ?? $language->code()
-                                            )),
+                                            // A region belongs in the language code only where the content targets one country.
+                                            'lang' => $language->code(),
                                             'url' => $withoutBase($page->url($language->code()))
                                         ])->values();
 

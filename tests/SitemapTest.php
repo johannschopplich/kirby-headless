@@ -123,8 +123,8 @@ final class SitemapTest extends TestCase
                 'index' => $this->root
             ],
             'languages' => [
-                ['code' => 'en', 'default' => true, 'url' => '/'],
-                ['code' => 'de', 'url' => '/de']
+                ['code' => 'en', 'default' => true, 'url' => '/', 'locale' => 'en_US.utf8'],
+                ['code' => 'de', 'url' => '/de', 'locale' => 'de_DE.utf8']
             ],
             'site' => [
                 'children' => [
