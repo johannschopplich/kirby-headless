@@ -30,13 +30,7 @@ jobs:
           php-version: '8.4'
           coverage: none
 
-      - if: matrix.kirby == '5'
-        run: composer install --no-interaction --no-progress
-      # KQL for Kirby 6 is only a branch so far.
-      - if: matrix.kirby == '6'
-        run: |
-          composer require --dev --no-update "getkirby/kql:v6.x-dev"
-          composer update getkirby/cms getkirby/kql --with "getkirby/cms:^6.0" --with-all-dependencies --no-interaction --no-progress
+      - run: composer update getkirby/cms getkirby/kql --with "getkirby/cms:^${{ matrix.kirby }}" --with-all-dependencies --no-interaction --no-progress
       - run: vendor/bin/phpunit
 
   lint:
