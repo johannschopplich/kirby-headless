@@ -1,9 +1,11 @@
 # Git
+/.git-blame-ignore-revs export-ignore
 /.github/ export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
 
 # Build tooling
+/.oxfmtrc.json export-ignore
 /scripts/ export-ignore
 /src/assets/ export-ignore
 /src/env.d.ts export-ignore
