@@ -44,7 +44,7 @@ composer require johannschopplich/kirby-headless
 
 Download a [release](https://github.com/johannschopplich/kirby-headless/releases) and extract it to `/site/plugins/kirby-headless`.
 
-The `/api/kql` endpoint needs Kirby's official KQL plugin: `composer require getkirby/kql`.
+The `/api/kql` endpoint needs Kirby's official KQL plugin, version 3.1 or later: `composer require getkirby/kql`.
 
 ## Documentation
 

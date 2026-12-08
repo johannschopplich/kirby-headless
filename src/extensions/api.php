@@ -22,6 +22,8 @@ return [
             $kqlAuthMethod = true;
         }
 
+        $isKirbyAuthRequired = !in_array($kqlAuthMethod, [false, 'bearer'], true);
+
         return [
             /**
              * Runs KQL queries against the site.
@@ -32,7 +34,7 @@ return [
             [
                 'pattern' => 'kql',
                 'method' => 'GET|POST',
-                'auth' => !in_array($kqlAuthMethod, [false, 'bearer'], true),
+                'auth' => $isKirbyAuthRequired,
                 'action' => Api::createHandler(
                     function (array $context, array $args) use ($kqlAuthMethod): mixed {
                         if ($kqlAuthMethod !== 'bearer') {
@@ -41,7 +43,7 @@ return [
 
                         return Middlewares::validateBearerToken();
                     },
-                    function (array $context, array $args) use ($kirby): mixed {
+                    function (array $context, array $args) use ($kirby, $isKirbyAuthRequired): mixed {
                         if (!class_exists('Kirby\\Kql\\Kql')) {
                             throw new Exception('KQL is not installed. Please run: composer require getkirby/kql');
                         }
@@ -80,7 +82,8 @@ return [
                         }
 
                         if ($data === null) {
-                            $data = \Kirby\Kql\Kql::run($input);
+                            // Matches KQL's own `api/query` endpoint.
+                            $data = \Kirby\Kql\Kql::run($input, permissions: $isKirbyAuthRequired);
 
                             if ($isCacheable) {
                                 $cache?->set($cacheKey, $data);
