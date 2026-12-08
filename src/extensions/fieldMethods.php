@@ -21,8 +21,6 @@ return [
      * in `href` and `src` attributes.
      *
      * The `permalinksResolver.urlParser` option rewrites every resolved URL.
-     *
-     * @kql-allowed
      */
     'resolvePermalinks' => function (Field $field): Field {
         $kirby = $field->parent()->kirby();
@@ -76,8 +74,6 @@ return [
     /**
      * Converts the field to blocks and resolves the page and file references
      * they hold, plus any field a `blocksResolver.resolvers` entry claims.
-     *
-     * @kql-allowed
      */
     'toResolvedBlocks' => function (Field $field): Blocks {
         /** @var \Kirby\Cms\Blocks */
@@ -96,8 +92,6 @@ return [
     /**
      * Converts the field to layouts and resolves the page and file references
      * their blocks hold, plus any field a `blocksResolver.resolvers` entry claims.
-     *
-     * @kql-allowed
      */
     'toResolvedLayouts' => function (Field $field): Layouts {
         /** @var \Kirby\Cms\Layouts */
