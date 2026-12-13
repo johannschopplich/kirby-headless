@@ -18,7 +18,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function breadcrumb_meta_builds_from_root_down_to_current_page(): void
+    public function breadcrumbMeta_builds_from_root_down_to_current_page(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -42,7 +42,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function i18n_meta_returns_title_and_uri_per_translated_language(): void
+    public function i18nMeta_returns_title_and_uri_per_translated_language(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -70,7 +70,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function i18n_meta_leaves_out_an_untranslated_language(): void
+    public function i18nMeta_leaves_out_an_untranslated_language(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -94,7 +94,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function frontend_url_replaces_the_kirby_base_url_with_the_configured_one(): void
+    public function frontendUrl_replaces_the_kirby_base_url_with_the_configured_one(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -109,7 +109,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function frontend_url_joins_a_configured_url_with_a_trailing_slash_by_one_slash(): void
+    public function frontendUrl_joins_a_configured_url_with_a_trailing_slash_by_one_slash(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -124,7 +124,7 @@ final class PageMethodsTest extends TestCase
     }
 
     #[Test]
-    public function frontend_url_replaces_only_the_prefix_of_a_root_relative_base_url(): void
+    public function frontendUrl_replaces_only_the_prefix_of_a_root_relative_base_url(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],

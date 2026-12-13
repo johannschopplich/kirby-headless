@@ -18,7 +18,7 @@ final class SiteMethodsTest extends TestCase
     }
 
     #[Test]
-    public function frontend_url_replaces_the_kirby_base_url_with_the_configured_one(): void
+    public function frontendUrl_replaces_the_kirby_base_url_with_the_configured_one(): void
     {
         $kirby = new App([
             'roots' => ['index' => __DIR__],
@@ -30,7 +30,7 @@ final class SiteMethodsTest extends TestCase
     }
 
     #[Test]
-    public function frontend_url_returns_null_when_not_configured(): void
+    public function frontendUrl_returns_null_when_not_configured(): void
     {
         $kirby = new App(['roots' => ['index' => __DIR__]]);
 

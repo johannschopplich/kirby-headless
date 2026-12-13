@@ -118,7 +118,7 @@ final class ResolvePermalinksFieldMethodTest extends TestCase
     }
 
     #[Test]
-    public function applies_custom_url_parser_when_configured(): void
+    public function applies_custom_urlParser_when_configured(): void
     {
         $kirby = $this->app([
             'permalinksResolver.urlParser' => fn (string $url) => '/prefix' . $url

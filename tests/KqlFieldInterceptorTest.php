@@ -24,7 +24,7 @@ final class KqlFieldInterceptorTest extends TestCase
     }
 
     #[Test]
-    public function refuses_resolve_permalinks_on_a_value_from_the_query(): void
+    public function refuses_resolvePermalinks_on_a_value_from_the_query(): void
     {
         $this->app();
 
@@ -37,7 +37,7 @@ final class KqlFieldInterceptorTest extends TestCase
      * Kirby reads a flat option key ahead of the nested one.
      */
     #[Test]
-    public function refuses_resolve_permalinks_beside_a_flat_kql_interceptors_key(): void
+    public function refuses_resolvePermalinks_beside_a_flat_kql_interceptors_key(): void
     {
         $this->app(['kql.interceptors' => [Page::class => PageInterceptor::class]]);
 
