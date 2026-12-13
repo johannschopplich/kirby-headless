@@ -135,7 +135,7 @@ final class PageCacheTest extends TestCase
     }
 
     #[Test]
-    public function renders_afresh_with_x_cacheable_false_without_replacing_the_entry(): void
+    public function renders_afresh_with_X_Cacheable_false_without_replacing_the_entry(): void
     {
         $this->writeTemplate('<?php echo "first";');
         $this->app();

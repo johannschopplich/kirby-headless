@@ -134,7 +134,7 @@ final class EndpointCacheTest extends TestCase
      * endpoint has to speak that language, not just KQL.
      */
     #[Test]
-    public function rebuilds_the_sitemap_with_x_cacheable_false(): void
+    public function rebuilds_the_sitemap_with_X_Cacheable_false(): void
     {
         $_SERVER['HTTP_X_CACHEABLE'] = 'false';
         $kirby = $this->app('sitemap.headless.json', [['url' => '/stale']]);
@@ -279,7 +279,7 @@ final class EndpointCacheTest extends TestCase
      * tells a header-derived key from a resolved one.
      */
     #[Test]
-    public function keys_a_kql_answer_on_language_ahead_of_x_language(): void
+    public function keys_a_kql_answer_on_language_ahead_of_X_Language(): void
     {
         $_GET = ['query' => 'site.title', 'language' => 'de'];
         $_SERVER['HTTP_X_LANGUAGE'] = 'en';

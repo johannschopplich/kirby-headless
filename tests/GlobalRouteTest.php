@@ -132,7 +132,7 @@ final class GlobalRouteTest extends TestCase
     }
 
     #[Test]
-    public function serves_an_unprefixed_path_in_the_language_named_by_x_language(): void
+    public function serves_an_unprefixed_path_in_the_language_named_by_X_Language(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'de';
 
@@ -145,7 +145,7 @@ final class GlobalRouteTest extends TestCase
     }
 
     #[Test]
-    public function ignores_x_language_for_a_path_that_carries_a_language_prefix(): void
+    public function ignores_X_Language_for_a_path_that_carries_a_language_prefix(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'en';
 
@@ -162,7 +162,7 @@ final class GlobalRouteTest extends TestCase
      * does not know, which would answer in a language nobody asked for.
      */
     #[Test]
-    public function ignores_an_x_language_code_no_language_declares(): void
+    public function ignores_an_X_Language_code_no_language_declares(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'fr';
 
@@ -180,7 +180,7 @@ final class GlobalRouteTest extends TestCase
      * one language and half in the other.
      */
     #[Test]
-    public function switches_the_translation_alongside_the_language_named_by_x_language(): void
+    public function switches_the_translation_alongside_the_language_named_by_X_Language(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'de';
 
@@ -197,7 +197,7 @@ final class GlobalRouteTest extends TestCase
      * language, so the guard reads the collection, which knows only real codes.
      */
     #[Test]
-    public function ignores_default_as_an_x_language_code(): void
+    public function ignores_default_as_an_X_Language_code(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'default';
 
@@ -210,7 +210,7 @@ final class GlobalRouteTest extends TestCase
     }
 
     #[Test]
-    public function serves_a_single_language_site_regardless_of_x_language(): void
+    public function serves_a_single_language_site_regardless_of_X_Language(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'de';
 
@@ -226,7 +226,7 @@ final class GlobalRouteTest extends TestCase
      * page whose ID is the same in either language.
      */
     #[Test]
-    public function resolves_a_file_for_a_path_carrying_x_language(): void
+    public function resolves_a_file_for_a_path_carrying_X_Language(): void
     {
         $_SERVER['HTTP_X_LANGUAGE'] = 'de';
 

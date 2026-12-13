@@ -165,7 +165,7 @@ final class TemplateEndpointTest extends TestCase
     }
 
     #[Test]
-    public function keeps_a_cached_template_that_reads_the_authorization_header_from_a_client_that_sends_one(): void
+    public function keeps_a_cached_template_that_reads_the_Authorization_header_from_a_client_that_sends_one(): void
     {
         $this->writeTemplate('<?php $kirby->request()->auth(); echo \'{"value":"first"}\';');
         $this->app()->router()->call('api/__template__/probe', 'GET');

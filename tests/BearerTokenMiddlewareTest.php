@@ -94,7 +94,7 @@ final class BearerTokenMiddlewareTest extends TestCase
     }
 
     #[Test]
-    public function redirects_to_the_panel_when_the_authorization_header_is_missing(): void
+    public function redirects_to_the_panel_when_the_Authorization_header_is_missing(): void
     {
         $_SERVER['HTTP_ACCEPT'] = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
