@@ -26,17 +26,17 @@ final class ApiHandlerTest extends TestCase
     #[Test]
     public function merges_array_results_into_context_for_later_middlewares(): void
     {
-        $captured = null;
+        $capturedContext = null;
         $handler = Api::createHandler(
             fn (array $context, array $args) => ['body' => 'x'],
-            function (array $context, array $args) use (&$captured): void {
-                $captured = $context;
+            function (array $context, array $args) use (&$capturedContext): void {
+                $capturedContext = $context;
             }
         );
 
         $handler();
 
-        $this->assertSame('x', $captured['body']);
+        $this->assertSame('x', $capturedContext['body']);
     }
 
     /**
@@ -46,16 +46,16 @@ final class ApiHandlerTest extends TestCase
     #[Test]
     public function returns_any_result_a_middleware_produces(): void
     {
-        $reached = false;
+        $isSecondMiddlewareCalled = false;
         $handler = Api::createHandler(
             fn (array $context, array $args) => 'raw body',
-            function (array $context, array $args) use (&$reached): void {
-                $reached = true;
+            function (array $context, array $args) use (&$isSecondMiddlewareCalled): void {
+                $isSecondMiddlewareCalled = true;
             }
         );
 
         $this->assertSame('raw body', $handler());
-        $this->assertFalse($reached);
+        $this->assertFalse($isSecondMiddlewareCalled);
     }
 
     /**
@@ -65,10 +65,10 @@ final class ApiHandlerTest extends TestCase
     #[Test]
     public function hands_the_current_app_instance_to_the_middlewares(): void
     {
-        $captured = null;
+        $capturedKirby = null;
         $handler = Api::createHandler(
-            function (array $context, array $args) use (&$captured): void {
-                $captured = $context['kirby'];
+            function (array $context, array $args) use (&$capturedKirby): void {
+                $capturedKirby = $context['kirby'];
             }
         );
 
@@ -76,21 +76,21 @@ final class ApiHandlerTest extends TestCase
         $kirby = new App(['roots' => ['index' => __DIR__]]);
         $handler();
 
-        $this->assertSame($kirby, $captured);
+        $this->assertSame($kirby, $capturedKirby);
     }
 
     #[Test]
     public function passes_route_args_to_each_middleware(): void
     {
-        $captured = null;
+        $capturedArgs = null;
         $handler = Api::createHandler(
-            function (array $context, array $args) use (&$captured): void {
-                $captured = $args;
+            function (array $context, array $args) use (&$capturedArgs): void {
+                $capturedArgs = $args;
             }
         );
 
         $handler('all', 'foo');
 
-        $this->assertSame(['all', 'foo'], $captured);
+        $this->assertSame(['all', 'foo'], $capturedArgs);
     }
 }

@@ -44,8 +44,8 @@ return [
                                 $model = null;
 
                                 if ($path = Str::after($value, '/@/')) {
-                                    $path = explode('/', $path);
-                                    $uuid = $path[0] . '://' . ($path[1] ?? '');
+                                    $pathSegments = explode('/', $path);
+                                    $uuid = $pathSegments[0] . '://' . ($pathSegments[1] ?? '');
                                     $model = Uuid::is($uuid, ['page', 'file']) ? Uuid::for($uuid)?->model() : null;
                                 }
 

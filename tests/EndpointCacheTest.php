@@ -30,7 +30,7 @@ final class EndpointCacheTest extends TestCase
      * Seeds the cache with a marker no template could produce, so a response
      * carrying it can only have come from the cache.
      */
-    private function app(string $cacheKey, mixed $stale): App
+    private function app(string $cacheKey, mixed $staleEntry): App
     {
         $kirby = new App([
             'roots' => [
@@ -46,7 +46,7 @@ final class EndpointCacheTest extends TestCase
             ]
         ]);
 
-        $kirby->cache('pages')->set($cacheKey, $stale);
+        $kirby->cache('pages')->set($cacheKey, $staleEntry);
 
         return $kirby;
     }

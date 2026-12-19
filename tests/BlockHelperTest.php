@@ -77,12 +77,12 @@ final class BlockHelperTest extends TestCase
             'parent' => $page
         ]);
 
-        $new = BlockHelper::createBlockWithContent($block, ['text' => 'Updated']);
+        $newBlock = BlockHelper::createBlockWithContent($block, ['text' => 'Updated']);
 
-        $this->assertSame('block-42', $new->id());
-        $this->assertSame('heading', $new->type());
-        $this->assertTrue($new->isHidden());
-        $this->assertSame($page, $new->parent());
-        $this->assertSame('Updated', $new->content()->get('text')->value());
+        $this->assertSame('block-42', $newBlock->id());
+        $this->assertSame('heading', $newBlock->type());
+        $this->assertTrue($newBlock->isHidden());
+        $this->assertSame($page, $newBlock->parent());
+        $this->assertSame('Updated', $newBlock->content()->get('text')->value());
     }
 }
